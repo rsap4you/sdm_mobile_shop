@@ -89,28 +89,45 @@
   }
 
   /* links: mobile = dropdown panel, desktop = row */
+  /* ===== NAVBAR ===== */
+  .nav {
+    @apply sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md;
+  }
+  .nav-bar {
+    /* wider than .w (1040px) so all links fit in one row */
+    @apply flex max-w-[1280px] items-center gap-3 py-2 lg:gap-4 lg:py-2.5;
+  }
+  .nav-logo {
+    @apply flex shrink-0 items-center;
+  }
+  .nav-logo img {
+    @apply h-10 w-auto sm:h-11 lg:h-[52px];
+  }
+
+  /* links: mobile = dropdown panel, desktop (lg+) = row */
   .nav-links {
-    @apply absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-line bg-ink p-3 shadow-2xl md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none;
+    @apply absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-line bg-ink p-3 shadow-2xl lg:static lg:flex lg:flex-row lg:items-center lg:gap-0.5 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none;
   }
   .nav-links[data-open="true"] {
     @apply flex;
   }
   .nav-link {
-    @apply rounded-lg px-3 py-2.5 text-mute no-underline transition-colors hover:bg-white/5 hover:text-fg md:py-2;
+    @apply whitespace-nowrap rounded-lg px-3 py-2.5 text-mute no-underline transition-colors hover:bg-white/5 hover:text-fg lg:px-2.5 lg:py-2 lg:text-[0.95rem] xl:px-3;
   }
   .nav-link.active {
     @apply bg-pink/15 font-semibold text-fg;
   }
 
   .nav-right {
-    @apply ml-auto flex items-center gap-2 md:gap-3;
+    @apply ml-auto flex shrink-0 items-center gap-2 lg:gap-3;
   }
   .nav-right .btn {
+    @apply whitespace-nowrap;
     padding: 8px 16px;
     font-size: 0.95rem;
   }
   .nav-login {
-    @apply hidden rounded-lg px-3 py-2 text-mute no-underline transition-colors hover:text-fg md:inline-block;
+    @apply hidden whitespace-nowrap rounded-lg px-3 py-2 text-mute no-underline transition-colors hover:text-fg lg:inline-block;
   }
   .btn.btn-ico {
   @apply inline-flex items-center justify-center gap-2 whitespace-nowrap;
@@ -127,7 +144,7 @@
 
   /* hamburger */
   .burger {
-    @apply inline-flex size-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-panel md:hidden;
+    @apply inline-flex size-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-panel lg:hidden;
   }
   .burger span {
     @apply block h-0.5 w-5 rounded bg-fg transition-all duration-200;

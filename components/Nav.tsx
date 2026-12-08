@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 
 const LINKS = [
   { href: "/", label: "Home" },
+  { href: "/second-hand-mobile", label: "Second Mobile Mobiles" },
   { href: "/repair", label: "Book a repair" },
   { href: "/track", label: "Track repair" },
   { href: "/accessories", label: "Accessories" },

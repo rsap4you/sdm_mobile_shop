@@ -4,7 +4,7 @@ import SocialLinks from "@/components/SocialLinks";
 import { SHOP, ISSUES, ISSUE_ICONS, BRANDS, BRAND_ICONS } from "@/lib/shop";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FaScrewdriverWrench } from "react-icons/fa6";
-
+import BannerSlider from "@/components/BannerSlider";
 export default function Home() {
   const mapsUrl =
     "https://maps.google.com/?q=" +
@@ -12,6 +12,7 @@ export default function Home() {
 
   return (
     <div className="w">
+    <BannerSlider />
       {/* HERO */}
       <div className="hero">
         <div>
@@ -48,6 +49,7 @@ export default function Home() {
           sizes="(max-width: 768px) 280px, 40vw"
         />
       </div>
+       {/* <BannerSlider /> */}
 
       {/* SERVICES */}
       <section>
