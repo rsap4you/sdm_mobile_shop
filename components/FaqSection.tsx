@@ -39,7 +39,7 @@ export function FaqSection({ items = FAQS }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-12">
+    <section className="mx-auto max-w-4xl px-4 py-12 border-t-0">
       <h2 className="text-center text-3xl font-bold text-slate-900">
         Frequently Asked Questions
       </h2>

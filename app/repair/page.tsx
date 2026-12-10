@@ -4,7 +4,7 @@ import { CONTENT as C } from "@/app/repair/content";
 import ScreenRepairAnimation from "@/app/repair/ScreenRepairAnimation";
 import { HowItWorksSection } from "./HowItWorks";
 import { FaqSection } from "@/components/FaqSection";
-
+import RepairServices from "@/components/RepairServices";
 export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
@@ -36,6 +36,7 @@ export default function Home() {
       </section>
 
       <HowItWorksSection />
+         <RepairServices />
       <FaqSection />
     </main>
   );
