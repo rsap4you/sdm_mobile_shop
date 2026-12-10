@@ -70,7 +70,7 @@ export default function Home() {
       </section>
 
       {/* BRANDS */}
-   <section className="brand-section">
+<section className="brand-section ">
   <div className="brand-heading">
     <span className="grad-text">Our Trusted Brands</span>
     <h2>Brands We Service</h2>

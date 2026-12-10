@@ -14,7 +14,7 @@ type Props = {
   title?: string;
   showSubtitle?: boolean;
   limit?: number; // sirf pehle N services dikhane ke liye (optional)
-  theme?: "light" | "dark"; // page ke background ke hisaab se heading ka color
+  theme?: "light" | "dark"; // heading ka color
 };
 
 export default function RepairServices({
@@ -25,11 +25,12 @@ export default function RepairServices({
 }: Props) {
   const list = limit ? REPAIR_SERVICES.slice(0, limit) : REPAIR_SERVICES;
 
-  const headingColor = theme === "dark" ? "text-white" : "text-slate-900";
-  const subColor = theme === "dark" ? "text-white/70" : "text-slate-600";
+  // Green (#5da550) background par black text sabse readable hai
+  const headingColor = theme === "dark" ? "text-white" : "text-black";
+  const subColor = theme === "dark" ? "text-white/80" : "text-black/70";
 
   return (
-    <section className="w-full py-8 md:py-12 border-t-0">
+    <section className="w-full bg-[#5da550] py-8 md:py-12 border-t-0">
       <div className="container mx-auto px-4">
         {/* Heading + subtitle (center) */}
         <h2
@@ -46,8 +47,7 @@ export default function RepairServices({
           </p>
         )}
 
-        {/* Global .grid class se bachne ke liye inline grid:
-            mobile 1 column, tablet 2, desktop 3 (apne aap) */}
+        {/* Global .grid class se bachne ke liye inline grid */}
         <div
           className="mt-6 md:mt-8 gap-4 sm:gap-5 lg:gap-6"
           style={{
@@ -59,7 +59,7 @@ export default function RepairServices({
           {list.map((s) => (
             <div
               key={s.name}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#2d1450] to-[#1a0b2e] shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#3c6b34] bg-gradient-to-br from-[#2f5328] to-[#213a1c] shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="p-3 sm:p-4">
                 <img
@@ -74,7 +74,7 @@ export default function RepairServices({
                 <h3 className="text-base sm:text-lg font-semibold text-white">
                   {s.name}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/70">
+                <p className="mt-1 text-sm leading-relaxed text-white/80">
                   {s.desc}
                 </p>
               </div>

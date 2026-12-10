@@ -44,7 +44,7 @@ export const HowItWorksSection: React.FC = () => {
   return (
     <section
       style={{
-        backgroundColor: "#EBF2FF",
+        backgroundColor: "#5da550",
         padding: "48px 24px",
         fontFamily: "sans-serif",
       }}
@@ -63,7 +63,7 @@ export const HowItWorksSection: React.FC = () => {
           </h2>
           <p
             style={{
-              color: "#4B5563",
+              color: "#5da550",
               fontSize: "18px",
               margin: 0,
             }}

@@ -17,6 +17,7 @@ export default function Footer() {
 
         <div>
           <b>Pages</b>
+           <Link href="/second-hand-mobile">Second Hand Mobiles</Link>
           <Link href="/repair">Book a repair</Link>
           <Link href="/track">Track repair</Link>
           <Link href="/accessories">Accessories</Link>

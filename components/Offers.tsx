@@ -50,10 +50,10 @@ export default function TodaysOffers() {
     return (
       <section className="w-full py-8 border-t-0">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-black">
             Today's Offers
           </h2>
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-black-400">
             Loading offers...
           </p>
         </div>
@@ -69,11 +69,11 @@ export default function TodaysOffers() {
 
         {/* Heading */}
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-xl md:text-2xl font-bold text-teal-300">
+          <h2 className="text-xl md:text-2xl font-bold text-black-300">
             Today's Offers
           </h2>
 
-          <span className="text-sm font-semibold text-teal-400">
+          <span className="text-sm font-semibold text-black-400">
             Special Deals
           </span>
         </div>
@@ -83,7 +83,7 @@ export default function TodaysOffers() {
           {offers.map((offer) => (
             <div
               key={offer._id}
-              className="group overflow-hidden rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="group overflow-hidden rounded-2xl  from-teal-400 to-teal-600 text-black shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               {/* Image */}
               {offer.image_url && (

@@ -39,36 +39,41 @@ export function FaqSection({ items = FAQS }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-12 border-t-0">
-      <h2 className="text-center text-3xl font-bold text-slate-900">
-        Frequently Asked Questions
-      </h2>
-      <div className="mt-8 space-y-3">
-        {items.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={faq.question}
-              className="rounded-xl border border-slate-200 bg-white shadow-sm"
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between px-5 py-4 text-left font-semibold text-slate-900"
+    <section className="w-full bg-[#5da550] border-t-0">
+      <div className="mx-auto max-w-4xl px-4 py-12">
+        <h2 className="text-center text-3xl font-bold text-black">
+          Frequently Asked Questions
+        </h2>
+
+        <div className="mt-8 space-y-3">
+          {items.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-[#3c6b34] bg-white shadow-sm"
               >
-                <span>{faq.question}</span>
-                <span className="ml-4 text-indigo-600">
-                  {isOpen ? "−" : "+"}
-                </span>
-              </button>
-              {isOpen && (
-                <div className="border-t border-slate-100 px-5 py-4 text-slate-600">
-                  {faq.answer}
-                </div>
-              )}
-            </div>
-          );
-        })}
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between px-5 py-4 text-left font-semibold text-slate-900"
+                >
+                  <span>{faq.question}</span>
+                  <span className="ml-4 text-xl leading-none text-[#2f5328]">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="border-t border-[#d6e8d3] px-5 py-4 text-slate-700">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
