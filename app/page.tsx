@@ -67,16 +67,28 @@ export default function Home() {
       </section>
 
       {/* BRANDS */}
-      <section>
-        <h2>Brands we service</h2>
-        <div className="brands">
-          {BRANDS.filter((b) => b !== "Other").map((b) => (
-            <span key={b}>
-              {BRAND_ICONS[b]} {b}
-            </span>
-          ))}
-        </div>
-      </section>
+   <section className="brand-section">
+  <div className="brand-heading">
+    <span className="grad-text">Our Trusted Brands</span>
+    <h2>Brands We Service</h2>
+    <p>
+      We repair smartphones from all major mobile brands.
+    </p>
+  </div>
+
+  <div className="brands">
+    {BRANDS.filter((b) => b !== "Other").map((b) => (
+      <div key={b} className="brand-item">
+        <img
+          src={BRAND_ICONS[b]}
+          alt={`${b} logo`}
+          className="brand-logo"
+          loading="lazy"
+        />
+      </div>
+    ))}
+  </div>
+</section>
 
       {/* VISIT */}
       <section>

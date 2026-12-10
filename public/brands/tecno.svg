@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">TECNO Mobile logo</title>
+  <desc id="desc">A clean blue TECNO wordmark with MOBILE underneath.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <g fill="#0876C9">
+    <text x="600" y="245" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="800" letter-spacing="-8">TECNO</text>
+    <text x="600" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="22">MOBILE</text>
+  </g>
+</svg>

@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Banner = {
   _id: string;
@@ -53,23 +52,32 @@ export default function BannerSlider() {
     loadBanners();
   }, []);
 
-  useEffect(() => {
-    if (banners.length <= 1) return;
+  const total = banners.length;
 
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % banners.length);
-    }, 4000);
+  const goNext = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const goPrev = useCallback(() => {
+    setCurrent((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  // Auto slide (timer resets whenever user clicks next/prev/dot)
+  useEffect(() => {
+    if (total <= 1) return;
+
+    const timer = setInterval(goNext, 4000);
 
     return () => clearInterval(timer);
-  }, [banners.length]);
+  }, [total, current, goNext]);
 
-  if (!banners.length) return null;
+  if (!total) return null;
 
   const banner = banners[current];
 
   return (
-    <section className="w-full mt-0 mb-6">
-      <div className="relative w-full aspect-[16/6] overflow-hidden rounded-2xl bg-black">
+   <section className="relative left-1/2 mt-0 mb-6 w-screen -translate-x-1/2 border-t-0 !py-0">
+   <div className="relative w-full aspect-[16/9] md:aspect-[21/9] max-h-[500px] overflow-hidden bg-black/20">
 
         {banner.video_url ? (
           <video
@@ -79,13 +87,13 @@ export default function BannerSlider() {
             muted
             loop
             playsInline
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover"
           />
         ) : (
           <img
             src={banner.image_url}
             alt={banner.title}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover"
           />
         )}
 
@@ -117,16 +125,62 @@ export default function BannerSlider() {
 
           </div>
         )}
+
+        {/* Previous / Next buttons */}
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous banner"
+              className="absolute left-2 md:left-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-pink hover:scale-110 cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 md:h-6 md:w-6"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next banner"
+              className="absolute right-2 md:right-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-pink hover:scale-110 cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 md:h-6 md:w-6"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </>
+        )}
       </div>
 
-      {banners.length > 1 && (
+      {/* Dots */}
+      {total > 1 && (
         <div className="flex justify-center gap-2 mt-3">
           {banners.map((item, index) => (
             <button
               key={item._id}
               onClick={() => setCurrent(index)}
               aria-label={`Show banner ${index + 1}`}
-              className={`h-2.5 rounded-full transition-all ${
+              className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 current === index
                   ? "w-8 bg-blue-700"
                   : "w-2.5 bg-gray-300"

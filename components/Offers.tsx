@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -50,12 +49,12 @@ export default function TodaysOffers() {
 
   if (loading) {
     return (
-      <section className="w-full py-8">
+      <section className="w-full py-8 border-t-0">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-2xl font-bold text-white">
             Today's Offers
           </h2>
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-gray-400">
             Loading offers...
           </p>
         </div>
@@ -66,29 +65,27 @@ export default function TodaysOffers() {
   if (!offers.length) return null;
 
   return (
-    <section className="w-full py-8 md:py-10">
+    <section className="w-full py-8 md:py-10 border-t-0">
       <div className="container mx-auto px-4">
 
         {/* Heading */}
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-xl md:text-2xl font-bold text-teal-900">
+          <h2 className="text-xl md:text-2xl font-bold text-teal-300">
             Today's Offers
           </h2>
 
-          <span className="text-sm font-semibold text-teal-500">
+          <span className="text-sm font-semibold text-teal-400">
             Special Deals
           </span>
         </div>
 
         {/* Offers Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-
           {offers.map((offer) => (
             <div
               key={offer._id}
               className="group overflow-hidden rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-
               {/* Image */}
               {offer.image_url && (
                 <div className="w-full aspect-[16/9] overflow-hidden bg-gray-100">
@@ -116,30 +113,24 @@ export default function TodaysOffers() {
 
               {/* Offer Content */}
               <div className="p-5 md:p-6">
-
-                {/* Discount Badge */}
                 {offer.discount && (
                   <span className="inline-block rounded-md bg-white px-3 py-1 text-xs md:text-sm font-bold text-teal-700 mb-3">
                     {offer.discount}
                   </span>
                 )}
 
-                {/* Title */}
                 <h3 className="text-lg md:text-xl font-bold mb-2">
                   {offer.title}
                 </h3>
 
-                {/* Description */}
                 {offer.description && (
                   <p className="text-sm md:text-base text-white/95 leading-relaxed">
                     {offer.description}
                   </p>
                 )}
-
               </div>
             </div>
           ))}
-
         </div>
       </div>
     </section>
