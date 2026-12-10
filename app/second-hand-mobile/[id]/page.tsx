@@ -8,7 +8,7 @@ export default async function PhoneDetail({
   const { id } = await params;
   const res = await fetch(`${API}/second-hand-mobiles/${id}`, { cache: "no-store" });
   const p = await res.json();
-  const phone = "918856998493";
+  const phone = "917433807964";
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">

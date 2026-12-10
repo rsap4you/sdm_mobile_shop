@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* ----- Core palette ----- */
   --color-ink: #1b0d2c;
   --color-panel: #2a1745;
   --color-line: #4a2f73;
@@ -9,6 +10,37 @@
   --color-blue: #33aee6;
   --color-fg: #f5eefc;
   --color-mute: #b9a6d3;
+
+  /* ----- Pink -> Orange shades ----- */
+  --color-po-1: #ee3f8b;
+  --color-po-2: #f04d79;
+  --color-po-3: #f15b67;
+  --color-po-4: #f36955;
+  --color-po-5: #f47742;
+  --color-po-6: #f68530;
+  --color-po-7: #f7931e;
+
+  /* ----- Blue -> Pink shades ----- */
+  --color-bp-1: #33aee6;
+  --color-bp-2: #529cd7;
+  --color-bp-3: #7189c8;
+  --color-bp-4: #9177b9;
+  --color-bp-5: #b064a9;
+  --color-bp-6: #cf529a;
+  --color-bp-7: #ee3f8b;
+
+  /* ----- Sky -> Green shades (from your screenshot) ----- */
+  --color-sg-1: #33ccff;
+  --color-sg-2: #2ec7eb;
+  --color-sg-3: #29c2d6;
+  --color-sg-4: #24bdc2;
+  --color-sg-5: #1fb8ad;
+  --color-sg-6: #1ab299;
+  --color-sg-7: #14ad85;
+  --color-sg-8: #0fa870;
+  --color-sg-9: #0aa35c;
+  --color-sg-10: #059e47;
+  --color-sg-11: #009933;
 }
 
 /* ---------- BASE ---------- */
@@ -74,21 +106,34 @@
     @apply mx-auto w-full max-w-[1040px] px-4 sm:px-5;
   }
 
-  /* ===== NAVBAR ===== */
-  .nav {
-    @apply sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md;
+  /* ===== GRADIENT HELPERS (new) ===== */
+  .grad-pink-orange {
+    background-image: linear-gradient(135deg, #ee3f8b, #f04d79, #f15b67, #f36955, #f47742, #f68530, #f7931e);
   }
-  .nav-bar {
-    @apply flex items-center gap-3 py-2 md:gap-6 md:py-2.5;
+  .grad-blue-pink {
+    background-image: linear-gradient(135deg, #33aee6, #529cd7, #7189c8, #9177b9, #b064a9, #cf529a, #ee3f8b);
   }
-  .nav-logo {
-    @apply flex shrink-0 items-center;
+  .grad-sky-green {
+    background-image: linear-gradient(135deg, #33ccff, #29c2d6, #1fb8ad, #14ad85, #0aa35c, #009933);
   }
-  .nav-logo img {
-    @apply h-10 w-auto sm:h-11 md:h-[52px];
+  .grad-brand {
+    background-image: linear-gradient(90deg, #33aee6, #ee3f8b, #f7931e);
+  }
+  /* gradient text: <span class="grad-text">Mobile</span> */
+  .grad-text {
+    background-image: linear-gradient(90deg, #33aee6, #ee3f8b, #f7931e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  /* thin gradient divider: <div class="grad-line"></div> */
+  .grad-line {
+    height: 3px;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, #33aee6, #ee3f8b, #f7931e);
   }
 
-  /* links: mobile = dropdown panel, desktop = row */
   /* ===== NAVBAR ===== */
   .nav {
     @apply sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md;
@@ -130,17 +175,17 @@
     @apply hidden whitespace-nowrap rounded-lg px-3 py-2 text-mute no-underline transition-colors hover:text-fg lg:inline-block;
   }
   .btn.btn-ico {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap;
-}
-.btn.btn-ico svg {
-  @apply shrink-0;
-}
-.btn.btn-wa {
-  @apply bg-[#25D366] text-white;
-}
-.btn.btn-wa:hover {
-  @apply brightness-110;
-}
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap;
+  }
+  .btn.btn-ico svg {
+    @apply shrink-0;
+  }
+  .btn.btn-wa {
+    @apply bg-[#25D366] text-white;
+  }
+  .btn.btn-wa:hover {
+    @apply brightness-110;
+  }
 
   /* hamburger */
   .burger {
@@ -194,6 +239,13 @@
   }
   .btn.alt {
     @apply border border-line bg-transparent hover:bg-white/5;
+  }
+  /* gradient button: <a class="btn grad">Buy now</a> */
+  .btn.grad {
+    background-image: linear-gradient(135deg, #ee3f8b, #f04d79, #f15b67, #f36955, #f47742, #f68530, #f7931e);
+  }
+  .btn.grad-cool {
+    background-image: linear-gradient(135deg, #33aee6, #7189c8, #b064a9, #ee3f8b);
   }
 
   .row {
@@ -282,115 +334,85 @@
   }
 
   /* ---------- HIDE NETLIFY BADGE ---------- */
-netlify-drawer,
-#netlify-drawer,
-[id*="netlify"],
-[class*="netlify"],
-a[href*="netlify.com"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-
-
-.loader-logo {
-  width: 250px;
-  height: 140px;
-  object-fit: contain;
-  margin: 0 auto 20px;
-  animation: logoZoom 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes logoZoom {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.4;
+  netlify-drawer,
+  #netlify-drawer,
+  [id*="netlify"],
+  [class*="netlify"],
+  a[href*="netlify.com"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
-  50% {
-    transform: scale(0.75);
-    opacity: 0.8;
+  /* ===== FULL SCREEN PRELOADER ===== */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 9999999;
+    background: #1b0d2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  100% {
-    transform: scale(1);
-    opacity: 1;
+  .loader-content {
+    width: 85%;
+    max-width: 300px;
+    text-align: center;
   }
-}
 
-/* ===== FULL SCREEN PRELOADER ===== */
-
-.preloader {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 9999999;
-  background: #1b0d2c;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.loader-content {
-  width: 85%;
-  max-width: 300px;
-  text-align: center;
-}
-
-.loader-logo {
-  width: 250px;
-  height: 140px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 20px;
-  animation: logoZoom 1.5s ease-in-out infinite alternate;
-}
-
-.loader-content p {
-  color: #f5eefc;
-  font-size: 14px;
-  margin: 15px 0 20px;
-}
-
-.loader-bar {
-  width: 100%;
-  height: 6px;
-  background: #4a2f73;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.loader-progress {
-  width: 40%;
-  height: 100%;
-  background: #ee3f8b;
-  border-radius: 20px;
-  animation: loaderMove 1.2s infinite ease-in-out;
-}
-
-@keyframes logoZoom {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.4;
+  .loader-logo {
+    width: 250px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+    animation: logoZoom 1.5s ease-in-out infinite alternate;
   }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
 
-@keyframes loaderMove {
-  0% {
-    transform: translateX(-100%);
+  .loader-content p {
+    color: #f5eefc;
+    font-size: 14px;
+    margin: 15px 0 20px;
   }
-  100% {
-    transform: translateX(250%);
+
+  .loader-bar {
+    width: 100%;
+    height: 6px;
+    background: #4a2f73;
+    border-radius: 20px;
+    overflow: hidden;
   }
-}
 
+  .loader-progress {
+    width: 40%;
+    height: 100%;
+    background-image: linear-gradient(90deg, #33aee6, #ee3f8b, #f7931e);
+    border-radius: 20px;
+    animation: loaderMove 1.2s infinite ease-in-out;
+  }
 
+  @keyframes logoZoom {
+    0% {
+      transform: scale(0.4);
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes loaderMove {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
 }

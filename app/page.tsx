@@ -5,6 +5,7 @@ import { SHOP, ISSUES, ISSUE_ICONS, BRANDS, BRAND_ICONS } from "@/lib/shop";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FaScrewdriverWrench } from "react-icons/fa6";
 import BannerSlider from "@/components/BannerSlider";
+import TodaysOffers from "@/components/Offers";
 export default function Home() {
   const mapsUrl =
     "https://maps.google.com/?q=" +
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <div className="w">
     <BannerSlider />
+    <TodaysOffers/>
       {/* HERO */}
       <div className="hero">
         <div>
