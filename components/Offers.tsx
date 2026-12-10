@@ -25,7 +25,6 @@ export default function TodaysOffers() {
         const response = await fetch(`${API_URL}/offers`, {
           cache: "no-store",
         });
-
         if (!response.ok) {
           throw new Error("Offers API failed");
         }
