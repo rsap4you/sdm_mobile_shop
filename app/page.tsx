@@ -7,7 +7,7 @@ import { FaScrewdriverWrench } from "react-icons/fa6";
 import BannerSlider from "@/components/BannerSlider";
 import TodaysOffers from "@/components/Offers";
 import OurServices from "@/components/OurServices";
-
+import RatingSummary from "@/components/RatingSummary";
 export default function Home() {
   const mapsUrl =
     "https://maps.google.com/?q=" +
@@ -92,7 +92,7 @@ export default function Home() {
     ))}
   </div>
 </section>
-
+<RatingSummary/>
       {/* VISIT */}
       <section>
         <h2>Visit the shop</h2>
