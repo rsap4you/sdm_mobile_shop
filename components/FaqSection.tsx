@@ -39,37 +39,26 @@ export function FaqSection({ items = FAQS }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="w-full bg-[#5da550] border-t-0">
-      <div className="mx-auto max-w-4xl px-4 py-12">
-        <h2 className="text-center text-3xl font-bold text-black">
-          Frequently Asked Questions
-        </h2>
+    <section className="faq">
+      <div className="faq-wrap">
+        <h2 className="faq-title">Frequently Asked Questions</h2>
 
-        <div className="mt-8 space-y-3">
+        <div className="faq-list">
           {items.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={faq.question}
-                className="rounded-xl border border-[#3c6b34] bg-white shadow-sm"
-              >
+              <div key={faq.question} className="faq-item">
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between px-5 py-4 text-left font-semibold text-slate-900"
+                  className="faq-q"
                 >
                   <span>{faq.question}</span>
-                  <span className="ml-4 text-xl leading-none text-[#2f5328]">
-                    {isOpen ? "−" : "+"}
-                  </span>
+                  <span className="faq-icon">{isOpen ? "−" : "+"}</span>
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-[#d6e8d3] px-5 py-4 text-slate-700">
-                    {faq.answer}
-                  </div>
-                )}
+                {isOpen && <div className="faq-a">{faq.answer}</div>}
               </div>
             );
           })}

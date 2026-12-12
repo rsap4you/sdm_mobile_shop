@@ -46,7 +46,7 @@ export default function Home() {
 
         <Image
           className="mx-auto max-w-[280px] md:max-w-full"
-          src="/logo.png"
+          src="/logo.svg"
           alt="SDM Mobile Repair logo"
           width={600}
           height={600}

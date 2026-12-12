@@ -42,113 +42,22 @@ const STEPS: StepItem[] = [
 
 export const HowItWorksSection: React.FC = () => {
   return (
-    <section
-      style={{
-        backgroundColor: "#5da550",
-        padding: "48px 24px",
-        fontFamily: "sans-serif",
-      }}
-    >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: "36px" }}>
-          <h2
-            style={{
-              color: "#111827",
-              fontSize: "32px",
-              fontWeight: 700,
-              margin: "0 0 8px 0",
-            }}
-          >
-            How it Works?
-          </h2>
-          <p
-            style={{
-              color: "#5da550",
-              fontSize: "18px",
-              margin: 0,
-            }}
-          >
-            Four steps. Zero surprises.
-          </p>
-        </div>
+    <section className="hiw">
+      <h2>How it Works?</h2>
+      <p className="hiw-sub">Four steps. Zero surprises.</p>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "24px",
-          }}
-        >
-          {STEPS.map((step) => (
-            <div key={step.number}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  marginBottom: "16px",
-                }}
-              >
-                <span
-                  style={{
-                    backgroundColor: "#2563EB",
-                    color: "#FFFFFF",
-                    fontWeight: 700,
-                    width: "28px",
-                    height: "28px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: "6px",
-                    fontSize: "14px",
-                  }}
-                >
-                  {step.number}
-                </span>
-                <div
-                  style={{
-                    height: "1px",
-                    backgroundColor: "#BFDBFE",
-                    flexGrow: 1,
-                    marginLeft: "12px",
-                  }}
-                />
-              </div>
-
-              <img
-                src={step.imageSrc}
-                alt={step.imageAlt}
-                style={{
-                  width: "100%",
-                  height: "140px",
-                  objectFit: "cover",
-                  borderRadius: "8px",
-                  marginBottom: "14px",
-                }}
-              />
-
-              <h3
-                style={{
-                  color: "#111827",
-                  fontSize: "18px",
-                  fontWeight: 700,
-                  margin: "0 0 8px 0",
-                }}
-              >
-                {step.title}
-              </h3>
-              <p
-                style={{
-                  color: "#4B5563",
-                  fontSize: "14px",
-                  lineHeight: 1.5,
-                  margin: 0,
-                }}
-              >
-                {step.description}
-              </p>
+      <div className="hiw-grid">
+        {STEPS.map((step) => (
+          <div className="hiw-card" key={step.number}>
+            <div className="hiw-num">
+              <span>{step.number}</span>
+              <i />
             </div>
-          ))}
-        </div>
+            <img src={step.imageSrc} alt={step.imageAlt} />
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

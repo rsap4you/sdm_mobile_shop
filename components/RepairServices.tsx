@@ -14,69 +14,36 @@ type Props = {
   title?: string;
   showSubtitle?: boolean;
   limit?: number; // sirf pehle N services dikhane ke liye (optional)
-  theme?: "light" | "dark"; // heading ka color
 };
 
 export default function RepairServices({
   title = "Our Services",
   showSubtitle = true,
   limit,
-  theme = "light",
 }: Props) {
   const list = limit ? REPAIR_SERVICES.slice(0, limit) : REPAIR_SERVICES;
 
-  // Green (#5da550) background par black text sabse readable hai
-  const headingColor = theme === "dark" ? "text-white" : "text-black";
-  const subColor = theme === "dark" ? "text-white/80" : "text-black/70";
-
   return (
-    <section className="w-full bg-[#5da550] py-8 md:py-12 border-t-0">
-      <div className="container mx-auto px-4">
-        {/* Heading + subtitle (center) */}
-        <h2
-          className={`!text-center text-2xl sm:text-3xl lg:text-4xl font-bold ${headingColor}`}
-        >
-          {title}
-        </h2>
+    <section className="services">
+      <div className="w">
+        <h2 className="services-title">{title}</h2>
 
         {showSubtitle && (
-          <p
-            className={`mx-auto mt-2 max-w-xl !text-center text-sm sm:text-base ${subColor}`}
-          >
+          <p className="services-sub">
             Fast, reliable phone repairs at {SHOP.short}.
           </p>
         )}
 
-        {/* Global .grid class se bachne ke liye inline grid */}
-        <div
-          className="mt-6 md:mt-8 gap-4 sm:gap-5 lg:gap-6"
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
-          }}
-        >
+        <div className="services-grid">
           {list.map((s) => (
-            <div
-              key={s.name}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#3c6b34] bg-gradient-to-br from-[#2f5328] to-[#213a1c] shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="p-3 sm:p-4">
-                <img
-                  src={s.image}
-                  alt={s.name}
-                  loading="lazy"
-                  className="w-full aspect-[4/3] rounded-xl object-cover"
-                />
+            <div key={s.name} className="service-card">
+              <div className="service-img">
+                <img src={s.image} alt={s.name} loading="lazy" />
               </div>
 
-              <div className="px-4 pb-5 sm:px-5 sm:pb-6">
-                <h3 className="text-base sm:text-lg font-semibold text-white">
-                  {s.name}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/80">
-                  {s.desc}
-                </p>
+              <div className="service-body">
+                <h3>{s.name}</h3>
+                <p>{s.desc}</p>
               </div>
             </div>
           ))}

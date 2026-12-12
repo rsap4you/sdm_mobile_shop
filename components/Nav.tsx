@@ -61,15 +61,24 @@ export default function Nav() {
     <nav className="nav" ref={navRef}>
       <div className="w nav-bar">
         {/* Logo */}
-        <Link href="/" className="nav-logo" onClick={() => setMobile(false)}>
+    <Link
+          href="/"
+          className="nav-logo"
+          aria-label="SDM Mobile Home"
+          onClick={() => {
+            setMobile(false);
+            if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
           <Image
-            src="/logo_1.png"
+            src="/logo.svg"
             alt="SDM Mobile Logo"
-            width={100}
-            height={55}
+            width={456}
+            height={346}
+            unoptimized
             priority
           />
-        </Link>
+        </Link> 
 
         {/* Links (desktop: row, mobile: dropdown panel) */}
         <div className="nav-links" data-open={mobile}>
