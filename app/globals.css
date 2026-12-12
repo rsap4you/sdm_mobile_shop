@@ -437,7 +437,69 @@
       height: 140px;
     }
   }
+/* ===== REVIEW BOX ===== */
 
+.review-box {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+  padding: 20px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.review-box h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+.review-sub {
+  margin: -6px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-mute);
+}
+
+.review-text {
+  margin: 0;
+  font-style: italic;
+  color: var(--color-mute);
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  padding: 0;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-line);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star:hover {
+  transform: scale(1.15);
+}
+
+.star.on {
+  color: var(--color-orange);
+}
+
+.star.static {
+  font-size: 1.5rem;
+  cursor: default;
+}
+
+.star.static:hover {
+  transform: none;
+}
   /* ===== FOOTER ===== */
 
   footer {
