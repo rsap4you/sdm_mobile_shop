@@ -16,7 +16,7 @@ export const SHOP = {
   wa2: "https://wa.me/8856998493",
   youtube: "https://www.youtube.com/@SDM2436",
   insta: "https://instagram.com/shreedhandaimatamobile",
-  facebook: "https://www.facebook.com/YOUR_PAGE_NAME",
+  facebook: "https://www.facebook.com/share/1DsjMztp4F/?mibextid=wwXIfr",
 
   address:
     "Shop No 07, Ground Floor, Shyam Avenue, Opp. Navjivan Flat, Nr. Radhe Park, Old Asopalav Society Road, Vatva, Ahmedabad - 382440",
