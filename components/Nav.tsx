@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/accessories", label: "Accessories" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+    { href: "/blogs", label: "Blogs" },
 ];
 
 export default function Nav() {
