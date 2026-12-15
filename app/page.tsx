@@ -12,7 +12,43 @@ export default function Home() {
   const mapsUrl =
     "https://maps.google.com/?q=" +
     encodeURIComponent(SHOP.name + " Vatva Ahmedabad");
+const MapIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+    <path d="M15 5.764v15" />
+    <path d="M9 3.236v15" />
+  </svg>
+);
 
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const ClockIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
   return (
     <div className="w">
     <BannerSlider />
@@ -94,27 +130,46 @@ export default function Home() {
 </section>
 <RatingSummary/>
       {/* VISIT */}
-      <section>
-        <h2>Visit the shop</h2>
-        <h3>Shop Time : 10:00 Am - 8:00 Pm</h3>
-        <p>📍 {SHOP.address}</p>
-        <div className="row">
-          <a
-            className="btn alt"
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            🗺️ Open in Maps
-          </a>
-          <a className="btn alt" href={"tel:" + SHOP.phone}>
-            📞 Call {SHOP.owner}
-          </a>
-          <a className="btn alt" href={"tel:" + SHOP.phone2}>
-            📞 Call {SHOP.owner2}
-          </a>
+    <section className="visit">
+  <h2>Visit the shop</h2>
+
+  <div className="visit-card">
+    <div className="visit-info">
+      <div className="visit-row">
+        <span className="visit-ico"><ClockIcon /></span>
+        <div>
+          <p className="visit-label">Shop timings</p>
+          <p className="visit-text">10:00 AM - 8:00 PM</p>
         </div>
-      </section>
+      </div>
+
+      <div className="visit-row">
+        <span className="visit-ico"><PinIcon /></span>
+        <div>
+          <p className="visit-label">Address</p>
+          <p className="visit-text">{SHOP.address}</p>
+        </div>
+      </div>
+    </div>
+
+    <div className="visit-actions">
+      <a
+        className="btn visit-btn"
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <MapIcon /> Get Direction
+      </a>
+      <a className="btn alt visit-btn" href={"tel:" + SHOP.phone}>
+        <PhoneIcon /> {SHOP.owner}
+      </a>
+      <a className="btn alt visit-btn" href={"tel:" + SHOP.phone2}>
+        <PhoneIcon /> {SHOP.owner2}
+      </a>
+    </div>
+  </div>
+</section>
     </div>
   );
 }

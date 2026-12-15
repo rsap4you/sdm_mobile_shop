@@ -9,7 +9,7 @@ import {
 export const SHOP = {
   name: "Shree Dhandai Mata Mobile",
   short: "SDM Mobile",
-  owner: "Pratik Patil",
+  owner: "Pratik",
   phone: "7433807964",owner2: "Viresh", 
   phone2: "8264008135",
   wa: "https://wa.me/917433807964",
