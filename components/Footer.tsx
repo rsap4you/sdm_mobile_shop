@@ -42,9 +42,21 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* <div className="w copy">
+        © {new Date().getFullYear()} {SHOP.name}. All rights reserved. Developed By Amarjeet
+      </div> */}
       <div className="w copy">
-        © {new Date().getFullYear()} {SHOP.name}. All rights reserved.
-      </div>
+  © {new Date().getFullYear()} {SHOP.name}. All rights reserved. Developed By{" "}
+  <a
+    href="https://www.instagram.com/amarjeet_0912"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="dev-link"
+    translate="no"
+  >
+    Amarjeet Kumar
+  </a>
+</div>
     </footer>
   );
 }

@@ -1370,6 +1370,16 @@
     @apply grid grid-cols-1 gap-8 md:grid-cols-2;
   }
 
+  .dev-link {
+  color: #2563eb; /* blue */
+  font-weight: 600;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.dev-link:hover {
+  color: #1d4ed8; /* hover par thoda gehra blue */
+}
+
   /* ===== HOW IT WORKS ===== */
 
   .hiw {
