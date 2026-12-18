@@ -1272,6 +1272,70 @@
   flex-shrink: 0;
 }
 
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-right: 8px;
+}
+
+/* Globe icon: select ke andar, left side */
+.lang-select svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #333;
+}
+
+.lang-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 40px;
+  padding: 0 32px 0 36px; /* left: icon ki jagah, right: arrow ki jagah */
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.lang-select select:hover {
+  background-color: #fff;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.lang-select select:focus-visible {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.25);
+}
+
+/* Dropdown list ke options */
+.lang-select select option {
+  background: #fff;
+  color: #222;
+}
+
+/* Mobile: chhota dikhao */
+@media (max-width: 768px) {
+  .lang-select { height: 36px; margin-right: 4px; }
+  .lang-select select {
+    height: 36px;
+    padding: 0 26px 0 30px;
+    font-size: 13px;
+  }
+  .lang-select svg { left: 9px; width: 14px; height: 14px; }
+}
   /* ===== FOOTER ===== */
 
   footer {

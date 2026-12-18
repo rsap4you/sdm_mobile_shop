@@ -5,6 +5,7 @@ import { AuthProvider } from "@/lib/auth";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
+import GoogleTranslate from "@/components/GoogleTranslate"; // add this
 
 const f = Bricolage_Grotesque({
   subsets: ["latin"],

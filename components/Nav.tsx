@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
-
+import GoogleTranslate from "@/components/GoogleTranslate";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/second-hand-mobile", label: "Second Mobile Mobiles" },
@@ -107,6 +107,7 @@ export default function Nav() {
 
         {/* Right side */}
         <div className="nav-right">
+            <GoogleTranslate />
           {user ? (
             <div ref={menuRef} className="profile">
               <button
